@@ -16,14 +16,14 @@ const routeMap: Record<string, string> = {
   "/tr/midchain/gizlilik": "/midchain/privacy",
   "/tr/midchain/kullanim-kosullari": "/midchain/terms",
   "/tr/midchain/destek": "/midchain/support",
-  "/wandermio": "/tr/ogrenimo",
-  "/wandermio/privacy": "/tr/ogrenimo/gizlilik",
-  "/wandermio/terms": "/tr/ogrenimo/kullanim-kosullari",
-  "/wandermio/support": "/tr/ogrenimo/destek",
-  "/tr/ogrenimo": "/wandermio",
-  "/tr/ogrenimo/gizlilik": "/wandermio/privacy",
-  "/tr/ogrenimo/kullanim-kosullari": "/wandermio/terms",
-  "/tr/ogrenimo/destek": "/wandermio/support",
+  "/wondermio": "/tr/ogrenimo",
+  "/wondermio/privacy": "/tr/ogrenimo/gizlilik",
+  "/wondermio/terms": "/tr/ogrenimo/kullanim-kosullari",
+  "/wondermio/support": "/tr/ogrenimo/destek",
+  "/tr/ogrenimo": "/wondermio",
+  "/tr/ogrenimo/gizlilik": "/wondermio/privacy",
+  "/tr/ogrenimo/kullanim-kosullari": "/wondermio/terms",
+  "/tr/ogrenimo/destek": "/wondermio/support",
   "/": "/tr",
   "/lumibaby": "/tr/lumibaby",
   "/lumibaby/download": "/tr/lumibaby",
@@ -81,7 +81,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const pathname = normalize(usePathname());
+  const pathname = normalize(usePathname()).replace(/^\/wandermio(?=\/|$)/, "/wondermio");
   const isTR = pathname === "/tr" || pathname.startsWith("/tr/");
   const counterpart = routeMap[pathname] ?? (isTR ? "/" : "/tr");
   const homeHref = isTR ? "/tr" : "/";

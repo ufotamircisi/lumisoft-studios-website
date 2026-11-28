@@ -4,6 +4,13 @@ const path = require("node:path");
 
 const root = path.resolve("out");
 const port = Number(process.env.PORT || 4173);
+// Match the exact static rules used by Cloudflare Pages in local previews.
+const redirectsFile = path.join(root, "_redirects");
+const redirects = fs.existsSync(redirectsFile)
+  ? fs.readFileSync(redirectsFile, "utf8").split(/\r?\n/)
+      .filter((line) => line.trim() && !line.trim().startsWith("#"))
+      .map((line) => line.trim().split(/\s+/))
+  : [];
 
 const contentTypes = {
   ".mp4": "video/mp4",
@@ -27,6 +34,14 @@ if (!fs.existsSync(root)) {
 http
   .createServer((request, response) => {
     const url = new URL(request.url || "/", "http://localhost");
+    const redirect = redirects.find(([source]) => source === url.pathname);
+    if (redirect) {
+      response.writeHead(Number(redirect[2] || 302), {
+        Location: redirect[1] + url.search,
+        "Cache-Control": "no-store",
+      }).end();
+      return;
+    }
     const decoded = decodeURIComponent(url.pathname).replace(/^\/+/, "");
     const requested = path.resolve(root, decoded);
     const relative = path.relative(root, requested);

@@ -11,7 +11,7 @@ type SupportPageProps = {
 
 const supportHrefs: Record<string, { en: string; tr: string }> = {
   midchain: { en: "/midchain/support", tr: "/tr/midchain/destek" },
-  wandermio: { en: "/wandermio/support", tr: "/tr/ogrenimo/destek" },
+  wandermio: { en: "/wondermio/support", tr: "/tr/ogrenimo/destek" },
   lumibaby: { en: "/lumibaby/support", tr: "/tr/lumibaby/destek" },
   "neon-siege": { en: "/neon-siege/support", tr: "/tr/neon-siege/destek" },
   "jelly-chain-rush": { en: "/contact", tr: "/tr/contact" },

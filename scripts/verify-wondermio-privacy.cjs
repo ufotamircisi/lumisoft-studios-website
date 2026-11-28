@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const base = 'https://www.lumisoftstudios.com';
-const routes = { en: '/wandermio/privacy/', tr: '/tr/ogrenimo/gizlilik/' };
+const routes = { en: '/wondermio/privacy/', tr: '/tr/ogrenimo/gizlilik/' };
 for (const [lang, route] of Object.entries(routes)) {
   const html = fs.readFileSync(path.join('out', route, 'index.html'), 'utf8');
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
@@ -23,7 +23,7 @@ for (const [lang, route] of Object.entries(routes)) {
     assert(main.includes(`href="${url}"`), `Non-clickable privacy contact/provider: ${lang}/${url}`);
   }
   for (const suffix of lang === 'tr' ? ['gizlilik', 'kullanim-kosullari', 'destek'] : ['privacy', 'terms', 'support']) {
-    const destination = (lang === 'tr' ? '/tr/ogrenimo/' : '/wandermio/') + suffix + '/';
+    const destination = (lang === 'tr' ? '/tr/ogrenimo/' : '/wondermio/') + suffix + '/';
     assert(main.includes(`href="${destination}"`), `Legal navigation changed: ${destination}`);
     assert(fs.existsSync(path.join('out', destination, 'index.html')), `Broken destination ${destination}`);
   }

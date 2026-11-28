@@ -6,7 +6,7 @@ export type LegalKind = "privacy" | "terms" | "support";
 export const SITE_URL = "https://www.lumisoftstudios.com";
 export const newProductRoutes = {
   midchain: { en: "/midchain", tr: "/tr/midchain" },
-  wandermio: { en: "/wandermio", tr: "/tr/ogrenimo" },
+  wandermio: { en: "/wondermio", tr: "/tr/ogrenimo" },
 };
 export const legalLabels = {
   privacy: { en: "Privacy Policy", tr: "Gizlilik Politikası" },

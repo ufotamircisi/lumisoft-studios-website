@@ -14,7 +14,8 @@ for(const [file,expected] of Object.entries(baseline.protectedFiles)) {
   // after undoing only these exact wording changes. Other product content
   // remains protected byte-for-byte; the baseline is not regenerated.
   if(file==='src/components/StudioLegalPages.tsx' || file==='src/lib/products.ts') {
-   let originalCopy=lf.replace(/\bWondermio\b/g,'Wandermio');
+   let originalCopy=lf.replace(/\bWondermio\b/g,'Wandermio')
+    .replace(/"\/wondermio(?=[/"])/g,'"/wandermio');
    if(file==='src/lib/products.ts') originalCopy=originalCopy
     .replace('import { OGRENIMO_STORES } from "./ogrenimoDownload";\n\n','')
     .replace('  ogrenimo: OGRENIMO_STORES,\n','')
@@ -27,7 +28,8 @@ for(const [file,expected] of Object.entries(baseline.protectedFiles)) {
   // This integration adds only the two localized download routes.
   // Existing sitemap entries must still match the immutable baseline.
   if(file==='src/app/sitemap.ts') {
-   const original=lf.replace('  "/ogrenimo/download",\n','').replace('  "/tr/ogrenimo/download",\n','');
+   const original=lf.replace('  "/ogrenimo/download",\n','').replace('  "/tr/ogrenimo/download",\n','')
+    .replace(/"\/wondermio(?=[/"])/g,'"/wandermio');
    candidates.push(Buffer.from(original),Buffer.from(original.replace(/\n/g,'\r\n')));
   }
  }

@@ -15,7 +15,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 const productPolicies: { name: string; en: string; tr: string }[] = [
   { name: "MIDCHAIN", en: "/midchain/privacy", tr: "/tr/midchain/gizlilik" },
-  { name: "Wondermio", en: "/wandermio/privacy", tr: "/tr/ogrenimo/gizlilik" },
+  { name: "Wondermio", en: "/wondermio/privacy", tr: "/tr/ogrenimo/gizlilik" },
   { name: "LumiBaby", en: "/lumibaby/privacy", tr: "/tr/lumibaby/gizlilik" },
   {
     name: "Neon Siege",
@@ -36,7 +36,7 @@ const productPolicies: { name: string; en: string; tr: string }[] = [
 
 const productTerms: { name: string; en: string; tr: string }[] = [
   { name: "MIDCHAIN", en: "/midchain/terms", tr: "/tr/midchain/kullanim-kosullari" },
-  { name: "Wondermio", en: "/wandermio/terms", tr: "/tr/ogrenimo/kullanim-kosullari" },
+  { name: "Wondermio", en: "/wondermio/terms", tr: "/tr/ogrenimo/kullanim-kosullari" },
   { name: "LumiBaby", en: "/lumibaby/terms", tr: "/tr/lumibaby/kullanim-kosullari" },
   {
     name: "Neon Siege",
