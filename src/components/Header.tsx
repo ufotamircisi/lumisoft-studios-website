@@ -6,6 +6,8 @@ import BrandLogo from "@/components/BrandLogo";
 import { usePathname } from "next/navigation";
 
 const routeMap: Record<string, string> = {
+  "/ogrenimo/download": "/tr/ogrenimo/download",
+  "/tr/ogrenimo/download": "/ogrenimo/download",
   "/midchain": "/tr/midchain",
   "/midchain/privacy": "/tr/midchain/gizlilik",
   "/midchain/terms": "/tr/midchain/kullanim-kosullari",

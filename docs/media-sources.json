@@ -267,5 +267,37 @@
     "bytes": 39914,
     "file": "public/media/wandermio/activities-en.webp",
     "kind": "Real project asset or actual runtime capture, optimized WebP derivative"
+  },
+  {
+    "file": "public/media/midchain/hunt-en.webp",
+    "source": "F:/Projeler/below/art/store/source_final/01_hunt_aphone_en.jpg",
+    "kind": "Actual game render with real localized gameplay HUD, without store typography",
+    "width": 1200,
+    "height": 675,
+    "bytes": 40644
+  },
+  {
+    "file": "public/media/midchain/hunt-tr.webp",
+    "source": "F:/Projeler/below/art/store/source_final/01_hunt_aphone_tr.jpg",
+    "kind": "Actual game render with real localized gameplay HUD, without store typography",
+    "width": 1200,
+    "height": 675,
+    "bytes": 38678
+  },
+  {
+    "file": "public/media/midchain/hide-en.webp",
+    "source": "F:/Projeler/below/art/store/source_final/02_hide_aphone_en.jpg",
+    "kind": "Actual game render with real localized gameplay HUD, without store typography",
+    "width": 1200,
+    "height": 675,
+    "bytes": 19898
+  },
+  {
+    "file": "public/media/midchain/hide-tr.webp",
+    "source": "F:/Projeler/below/art/store/source_final/02_hide_aphone_tr.jpg",
+    "kind": "Actual game render with real localized gameplay HUD, without store typography",
+    "width": 1200,
+    "height": 675,
+    "bytes": 19196
   }
 ]

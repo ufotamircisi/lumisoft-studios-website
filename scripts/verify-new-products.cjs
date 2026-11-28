@@ -18,7 +18,14 @@ for(const [route,lang,name] of configs){
   if(suffix)assert(html.includes('mailto:support@lumisoftstudios.com'),'Contact missing '+full);
   else {
    assert(html.includes('application/ld+json'),'Structured data missing '+full);
-   assert(html.includes(lang==='tr'?'Geliştiriliyor':'In development'),'Honest release status missing '+full);
+   if(route.includes('midchain')) assert(html.includes(lang==='tr'?'Geliştiriliyor':'In development'),'MIDCHAIN release status missing '+full);
+   else {
+    const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]||'';
+    assert(!/in development|coming soon|geliştiriliyor|yakında/i.test(main),'Outdated release status '+full);
+    assert(main.includes('https://apps.apple.com/tr/app/id6828461134'),'App Store CTA missing '+full);
+    assert(main.includes('id=com.lumisoft.ogrenimo&amp;hl=tr&amp;gl=TR'),'Google Play CTA missing '+full);
+    assert(main.includes('href="/ogrenimo/download/"')||main.includes('href="/ogrenimo/download"'),'Smart link missing '+full);
+   }
   }
   checked++;
  }

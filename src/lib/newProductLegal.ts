@@ -64,7 +64,7 @@ export const newProductLegal: Record<NewProduct, Record<LegalKind, Record<Produc
   privacy: wondermioPrivacy,
   "terms": {
     "tr": {
-      "lead": "Öğrenimo (İngilizce adı Wondermio) için kullanım, abonelik ve satın alma koşulları. Uygulama henüz herkese açık mağaza satışına sunulmamıştır. Satın alma yalnız mağaza uygun ürün ve fiyatı sunduğunda yapılabilir.",
+      "lead": "Öğrenimo (İngilizce adı Wondermio) için kullanım, abonelik ve satın alma koşulları. Uygulama App Store ve Google Play’den indirilebilir. Satın alma yalnız mağaza uygun ürün ve fiyatı sunduğunda yapılabilir.",
       "sections": [
         {
           "title": "Kapsam",
@@ -88,7 +88,7 @@ export const newProductLegal: Record<NewProduct, Record<LegalKind, Record<Produc
         {
           "title": "Ücretsiz sürüm ve Aile Premium",
           "paragraphs": [
-            "Uygulama ücretsiz indirilir. Ücretsiz sürümde bütün harf dünyaları, her konunun ilk oyunları, seçili hikâyeler ve bir çocuk profili bulunur. Reklam kullanılabilen ücretsiz iOS ve Android derlemelerinde, sonuç ekranından çıkışta çocuklara yönelik ayarlarla geçiş reklamı gösterilebilir; mevcut test derlemeleri yalnız test reklamı kullanır.",
+            "Uygulama ücretsiz indirilir. Ücretsiz sürümde bütün harf dünyaları, her konunun ilk oyunları, seçili hikâyeler ve bir çocuk profili bulunur. Reklam kullanılabilen ücretsiz iOS ve Android derlemelerinde, sonuç ekranından çıkışta çocuklara yönelik ayarlarla geçiş reklamı gösterilebilir. Reklamlar, AdMob uygunluğuna ve reklam bulunmasına bağlıdır.",
             "Aile Premium aylık ya da yıllık ücretli bir aboneliktir; bütün içerikleri açar ve sürdüğü sürece reklamları kapatır. Reklam Kaldır tek seferlik bir satın almadır; reklamları kalıcı olarak kapatır, Premium içerikleri açmaz. Koşulları ayrı “Abonelik ve Satın Alma Koşulları” metnindedir.",
             "Temel öğrenme kazanımları ücretsiz tamamlanabilir. Premium bittiğinde ek içerikler gizlenir; çocuk profilleri ve ilerleme silinmez. Öğretmen QR erişimi, hizmet etkinleştirildiğinde yalnızca reklamları kaldırır ve Premium ek kütüphaneyi açmaz."
           ]
@@ -177,7 +177,7 @@ export const newProductLegal: Record<NewProduct, Record<LegalKind, Record<Produc
       ]
     },
     "en": {
-      "lead": "Terms of use, subscriptions and purchases for Wondermio (Öğrenimo in Turkish). The app is not yet on public sale. Purchases are available only when the store offers the relevant product and price.",
+      "lead": "Terms of use, subscriptions and purchases for Wondermio (Öğrenimo in Turkish). The app is available on the App Store and Google Play. Purchases are available only when the store offers the relevant product and price.",
       "sections": [
         {
           "title": "Scope",
@@ -201,7 +201,7 @@ export const newProductLegal: Record<NewProduct, Record<LegalKind, Record<Produc
         {
           "title": "Free version and Family Premium",
           "paragraphs": [
-            "The app is free to download. The free version includes every letter world, the first games of every topic, selected stories and one child profile. In free iOS and Android builds with ads available, an interstitial using child-directed settings may appear when leaving a result screen; current test builds use only test ads.",
+            "The app is free to download. The free version includes every letter world, the first games of every topic, selected stories and one child profile. In free iOS and Android builds with ads available, an interstitial using child-directed settings may appear when leaving a result screen. Ad serving depends on AdMob eligibility and ad availability.",
             "Family Premium is a paid monthly or yearly subscription; it opens all content and turns ads off while it lasts. Remove Ads is a one-time purchase; it turns ads off for good and does not open Premium content. Their terms are in the separate Subscription & Purchase Terms.",
             "Core learning outcomes can be completed for free. When Premium ends, extras are hidden and child profiles and progress are retained. Once verification is available, teacher QR access removes ads without opening the Premium extra library."
           ]
@@ -292,7 +292,7 @@ export const newProductLegal: Record<NewProduct, Record<LegalKind, Record<Produc
   },
   "support": {
     "en": {
-      "lead": "Help for parents and teachers using Wondermio, called Öğrenimo in Turkish. Store testing is being prepared; there is no public release yet.",
+      "lead": "Help for parents and teachers using Wondermio, called Öğrenimo in Turkish. Download the app on the App Store or Google Play.",
       "sections": [
         {
           "title": "Contact us",
@@ -315,19 +315,19 @@ export const newProductLegal: Record<NewProduct, Record<LegalKind, Record<Produc
         {
           "title": "Premium, trials and restoration",
           "paragraphs": [
-            "Monthly and yearly Premium products are being prepared. A 7-day trial is offered only to store-eligible accounts. Use Restore Purchases with the same store account. Manage or cancel in your Apple or Google subscription settings. Deleting the app does not cancel a subscription. Refunds are handled by the store."
+            "Monthly and yearly Family Premium options are shown when available from your store. A 7-day trial is offered only to store-eligible accounts. Use Restore Purchases with the same store account. Manage or cancel in your Apple or Google subscription settings. Deleting the app does not cancel a subscription. Refunds are handled by the store."
           ]
         },
         {
           "title": "Advertising and privacy",
           "paragraphs": [
-            "AdMob is integrated on iOS and Android. iOS build 7 and Android versionCode 12 use Google test ads; live units remain disabled. Requests use child-directed, G-rated, non-personalized settings. iOS does not request ATT permission; Android’s advertising-ID permissions are removed. Premium and Remove Ads prevent new ad requests. RevenueCat purchase processing and Android QR technical metrics are separate. Manage profiles locally and email us for support or RevenueCat deletion requests."
+            "AdMob is integrated on iOS and Android. Builds use real platform-specific AdMob units; separately recognized test devices may receive test ads. Ad serving depends on Google approval, eligibility and ad availability. Requests use child-directed, G-rated, non-personalized settings. iOS does not request ATT permission; Android’s advertising-ID permissions are removed. Premium and Remove Ads prevent new ad requests. RevenueCat purchase processing and Android QR technical metrics are separate. Manage profiles locally and email us for support or RevenueCat deletion requests."
           ]
         }
       ]
     },
     "tr": {
-      "lead": "Veliler ve öğretmenler için Öğrenimo desteği. İngilizce adımız Wondermio. Mağaza testleri hazırlanıyor; henüz herkese açık yayın yoktur.",
+      "lead": "Veliler ve öğretmenler için Öğrenimo desteği. İngilizce adımız Wondermio. Uygulamayı App Store veya Google Play’den indirebilirsiniz.",
       "sections": [
         {
           "title": "Bize ulaşın",
@@ -350,13 +350,13 @@ export const newProductLegal: Record<NewProduct, Record<LegalKind, Record<Produc
         {
           "title": "Premium, deneme ve geri yükleme",
           "paragraphs": [
-            "Aylık ve yıllık Premium ürünleri hazırlanıyor. 7 günlük denemeyi yalnız mağazanın uygun gördüğü hesaplar kullanabilir. Aynı mağaza hesabıyla Satın Alımları Geri Yükle seçeneğini kullanın. Aboneliği Apple veya Google abonelik ayarlarından yönetin veya iptal edin. Uygulamayı silmek aboneliği iptal etmez. İadeyi mağaza değerlendirir."
+            "Aylık ve yıllık Aile Premium seçenekleri mağazanızda sunulduğunda gösterilir. 7 günlük denemeyi yalnız mağazanın uygun gördüğü hesaplar kullanabilir. Aynı mağaza hesabıyla Satın Alımları Geri Yükle seçeneğini kullanın. Aboneliği Apple veya Google abonelik ayarlarından yönetin veya iptal edin. Uygulamayı silmek aboneliği iptal etmez. İadeyi mağaza değerlendirir."
           ]
         },
         {
           "title": "Reklamlar ve gizlilik",
           "paragraphs": [
-            "AdMob iOS ve Android’e entegredir. iOS build 7 ve Android versionCode 12 Google test reklamları kullanır; gerçek birimler kapalıdır. İstekler çocuklara yönelik, G içerik sınırlı ve kişiselleştirilmemiştir. iOS ATT izni istemez; Android reklam kimliği izinleri kaldırılmıştır. Premium ve Reklamları Kaldır yeni reklam isteklerini engeller. RevenueCat satın alma işlemesi ve Android QR teknik ölçümleri ayrıdır. Profilleri uygulamadan yönetin; destek veya RevenueCat silme talepleri için bize yazın."
+            "AdMob iOS ve Android’e entegredir. Sürümler platforma ait gerçek AdMob birimlerini kullanır; ayrıca test cihazı olarak tanınan cihazlara test reklamı sunulabilir. Reklam sunumu Google onayına, uygunluğa ve reklam bulunmasına bağlıdır. İstekler çocuklara yönelik, G içerik sınırlı ve kişiselleştirilmemiştir. iOS ATT izni istemez; Android reklam kimliği izinleri kaldırılmıştır. Premium ve Reklamları Kaldır yeni reklam isteklerini engeller. RevenueCat satın alma işlemesi ve Android QR teknik ölçümleri ayrıdır. Profilleri uygulamadan yönetin; destek veya RevenueCat silme talepleri için bize yazın."
           ]
         }
       ]

@@ -16,9 +16,19 @@ for(const [file,expected] of Object.entries(baseline.protectedFiles)) {
   if(file==='src/components/StudioLegalPages.tsx' || file==='src/lib/products.ts') {
    let originalCopy=lf.replace(/\bWondermio\b/g,'Wandermio');
    if(file==='src/lib/products.ts') originalCopy=originalCopy
+    .replace('import { OGRENIMO_STORES } from "./ogrenimoDownload";\n\n','')
+    .replace('  ogrenimo: OGRENIMO_STORES,\n','')
+    .replace('  stores: STORE_URLS.ogrenimo,\n','')
+    .replace('localizedName: { en: "Wandermio", tr: "Öğrenimo" }, status: "live",','localizedName: { en: "Wandermio", tr: "Öğrenimo" }, status: "in-development",')
     .replace('Age-based learning worlds, local progress and a dedicated parent area.','Age-based learning worlds with Buddy, local progress and a dedicated parent area.')
     .replace('Yaşa göre öğrenme dünyaları, cihazda saklanan ilerleme ve veli alanı.','Buddy ile yaşa göre öğrenme dünyaları, cihazda saklanan ilerleme ve veli alanı.');
    candidates.push(Buffer.from(originalCopy),Buffer.from(originalCopy.replace(/\n/g,'\r\n')));
+  }
+  // This integration adds only the two localized download routes.
+  // Existing sitemap entries must still match the immutable baseline.
+  if(file==='src/app/sitemap.ts') {
+   const original=lf.replace('  "/ogrenimo/download",\n','').replace('  "/tr/ogrenimo/download",\n','');
+   candidates.push(Buffer.from(original),Buffer.from(original.replace(/\n/g,'\r\n')));
   }
  }
  assert(candidates.some(data=>crypto.createHash('sha256').update(data).digest('hex')===expected),'Protected content changed: '+file);

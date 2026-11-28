@@ -5,6 +5,8 @@ export const dynamic = "force-static";
 const BASE_URL = "https://www.lumisoftstudios.com";
 
 const routes = [
+  "/ogrenimo/download",
+  "/tr/ogrenimo/download",
   "/midchain",
   "/midchain/privacy",
   "/midchain/terms",

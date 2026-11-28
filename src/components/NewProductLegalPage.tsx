@@ -28,7 +28,7 @@ export default function NewProductLegalPage({ product, kind, lang }: { product: 
   const name = newProductName(product, lang);
   const tr = lang === "tr";
   const lastUpdated = product === "wandermio"
-    ? (tr ? "8 Kasım 2026" : "November 8, 2026")
+    ? (tr ? "28 Kasım 2026" : "November 28, 2026")
     : (tr ? "25 Ekim 2026" : "October 25, 2026");
 
   return <><Header /><LegalPageLayout title={`${name}: ${legalLabels[kind][lang]}`} subtitle="Lumisoft Studio" lastUpdated={lastUpdated} lastUpdatedLabel={tr ? "Son güncelleme:" : "Last updated:"} backHref={newProductPath(product, lang)} backLinkText={tr ? `${name} sayfasına dön` : `Back to ${name}`} appIcon={`/media/${product}/icon.webp`}>

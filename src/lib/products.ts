@@ -1,3 +1,5 @@
+import { OGRENIMO_STORES } from "./ogrenimoDownload";
+
 export type ProductStatus = "live" | "in-development" | "coming-soon";
 
 export interface Product {
@@ -18,6 +20,7 @@ export interface Product {
 }
 
 export const STORE_URLS = {
+  ogrenimo: OGRENIMO_STORES,
   lumibaby: {
     appStore:
       "https://apps.apple.com/tr/app/lumibaby-baby-sleep-tracker/id6762529949",
@@ -135,7 +138,8 @@ export const apps: Product[] = [
     stores: STORE_URLS.lumibaby,
   },
   {
-  slug: "wandermio", kind: "app", name: "Wondermio", localizedName: { en: "Wondermio", tr: "Öğrenimo" }, status: "in-development",
+  stores: STORE_URLS.ogrenimo,
+  slug: "wandermio", kind: "app", name: "Wondermio", localizedName: { en: "Wondermio", tr: "Öğrenimo" }, status: "live",
   iconImage: "/media/wandermio/icon.webp", accent: "#8ad0f2", accentSoft: "rgba(138,208,242,0.16)",
   href: { en: "/wandermio", tr: "/tr/ogrenimo" },
   tagline: { en: "Learning adventures for ages 2–12", tr: "2–12 yaş için öğrenme maceraları" },

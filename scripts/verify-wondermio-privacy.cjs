@@ -13,10 +13,12 @@ for (const [lang, route] of Object.entries(routes)) {
   for (const [locale, counterpart] of Object.entries(routes)) {
     assert(html.includes(`hrefLang="${locale}" href="${base}${counterpart}"`), `Missing reciprocal alternate: ${lang}/${locale}`);
   }
-  assert(main.includes(lang === 'tr' ? '8 Kasım 2026' : 'November 8, 2026'), `Stale policy date: ${lang}`);
-  for (const term of ['RevenueCat', 'AdMob', 'StoreKit', 'Google Play Billing', 'ML Kit', 'COPPA', 'GDPR', 'KVKK', 'IDFA', 'ATT', 'versionCode 12', '1.0.0 (7)']) {
+  assert(main.includes(lang === 'tr' ? '28 Kasım 2026' : 'November 28, 2026'), `Stale policy date: ${lang}`);
+  for (const term of ['RevenueCat', 'AdMob', 'StoreKit', 'Google Play Billing', 'ML Kit', 'COPPA', 'GDPR', 'KVKK', 'IDFA', 'ATT']) {
     assert(main.includes(term), `Missing material disclosure ${term}: ${lang}`);
   }
+  assert(main.includes(lang === 'tr' ? 'gerçek AdMob reklam birimlerini' : 'real AdMob ad units'), 'Current advertising disclosure missing: ' + lang);
+  assert(!/versionCode 12|1\.0\.0 \(7\)|Live ad units are disabled|Gerçek reklam birimleri mevcut yapılandırmada kapalıdır/.test(main), 'Old test-only disclosure: ' + lang);
   for (const url of ['mailto:support@lumisoftstudios.com', 'https://www.revenuecat.com/privacy', 'https://policies.google.com/privacy', 'https://www.apple.com/legal/privacy/', 'https://developers.google.com/ml-kit/terms']) {
     assert(main.includes(`href="${url}"`), `Non-clickable privacy contact/provider: ${lang}/${url}`);
   }

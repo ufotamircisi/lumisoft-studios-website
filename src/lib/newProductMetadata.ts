@@ -28,12 +28,12 @@ export function newProductMetadata(product: NewProduct, lang: ProductLocale, kin
   const tr = lang === "tr", name = newProductName(product, lang);
   const title = name + ": " + (kind ? legalLabels[kind][lang] : product === "midchain" ? "An Ocean Survival Game" : tr ? "Çocuklar için öğrenme oyunları" : "Learning games for children");
   const description = product === "wandermio" && kind === "privacy"
-    ? tr ? "Öğrenimo gizlilik politikası: cihazdaki çocuk profilleri, AdMob test reklamları, RevenueCat satın alma doğrulaması, silme ve ebeveyn hakları." : "Wondermio privacy policy: on-device child profiles, AdMob test ads, RevenueCat purchase verification, deletion and parental rights."
+    ? tr ? "Öğrenimo gizlilik politikası: cihazdaki çocuk profilleri, AdMob reklamları, RevenueCat satın alma doğrulaması, silme ve ebeveyn hakları." : "Wondermio privacy policy: on-device child profiles, AdMob ads, RevenueCat purchase verification, deletion and parental rights."
     : kind
     ? tr ? `${name} için ${legalLabels[kind][lang].toLocaleLowerCase("tr")}. Güncel uygulama davranışı, yardım ve Lumisoft Studio iletişim bilgileri.` : `${legalLabels[kind][lang]} for ${name}. Current app practices, help and contact details from Lumisoft Studio.`
     : product === "midchain"
       ? tr ? "Besin zincirinin ortasında hayatta kal. Dört tür, beş okyanus bölgesi ve bir sonraki nesle uzanan yaşam döngüsü. MIDCHAIN geliştiriliyor." : "Hunt below. Hide from above. An ocean survival game with four species, five environments and a life that continues into the next generation. In development."
-      : tr ? "2–12 yaş için harfler, okuma, matematik ve mantık oyunları. Türkçe ve İngilizce öğrenme dünyaları, yerel ilerleme ve veli alanı. Öğrenimo geliştiriliyor." : "Learning games for children ages 2–12. Explore phonics, reading, math and logic in Turkish and English, with local progress and a parent area. Wondermio is in development.";
+      : tr ? "2–12 yaş için harfler, okuma, matematik ve mantık oyunları. Türkçe ve İngilizce öğrenme dünyaları, yerel ilerleme ve veli alanı. Öğrenimo’yu App Store ve Google Play’den indir." : "Learning games for children ages 2–12. Explore phonics, reading, math and logic in Turkish and English, with local progress and a parent area. Download Wondermio on the App Store and Google Play.";
   const url = SITE_URL + newProductPath(product, lang, kind);
   const image = product === "midchain" ? "/media/midchain/hero.webp" : `/media/wandermio/world-${lang}.webp`;
   return {
