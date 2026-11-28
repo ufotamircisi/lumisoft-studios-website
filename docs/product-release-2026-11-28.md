@@ -1,4 +1,4 @@
-# MIDCHAIN ve Öğrenimo / Wondermio yayına hazırlık kaydı
+# MIDCHAIN ve Öğrenimo / Wondermio yayın ve doğrulama kaydı
 
 28 Kasım 2026, Europe/Istanbul.
 
@@ -32,4 +32,17 @@
 - Fiziksel telefon ve mağazadan uygulama kurulumu bu web görevinin parçası olarak denenmedi. Cihaz yönlendirmesi gerçek tarayıcıda UA/touch emülasyonuyla doğrulandı.
 - Uygulama/oyun kaynak repoları, mağaza ürünleri, AdMob kimlikleri ve deployment mimarisi değiştirilmedi.
 - Görev öncesinde bulunan `erseroloLumiAppsWebsite` kullanıcı dosyası değiştirilmedi ve commit'e alınmayacak.
-- Commit/push sonrasında mevcut GitHub → Cloudflare Pages deployment sonucu ve canlı URL doğrulaması bu kayda eklenecek. Bu paragraf tek başına production yayını yapıldığı anlamına gelmez.
+
+## Production sonucu: PASS
+
+- Uygulama commit'i: `aa03a3c1d8a72beeb0c11e2c30c0a18aa1f44ec4`, `origin/main` push başarılı. Force push yapılmadı.
+- Mevcut GitHub → Cloudflare Pages entegrasyonu otomatik yayımladı. [Commit deployment kontrolü](https://github.com/ufotamircisi/lumisoft-studios-website/runs/140964691248): **Deployed successfully**, latest commit `aa03a3c`.
+- Deployment: `9eb986d8-68e1-4c90-9d26-345b9f80a816`; [dağıtım önizlemesi](https://9eb986d8.lumisoft-studios-website.pages.dev/).
+- Canlı domain HTTP taraması `2026-11-28T11:34:05.958Z` (14:34:05 Türkiye saati): **64/64 sitemap URL HTTP 200**, 18 yeni ürün/download/legal sayfası, bu sayfalarda referans verilen 23 gerçek görsel HTTP 200. Yeni yayın durumu, mağaza URL'leri, eski marka yazımının görünmemesi ve iki dilde MIDCHAIN HUD görselleri doğrulandı. Kanıt: `artifacts/live-product-release-2026-11-28.json`.
+- Canlı sitede 20 sayfa × 390/1440 = **40 tarayıcı kontrolü**: ürünler, homepage, iki download ve bütün MIDCHAIN/Öğrenimo legal sayfaları. Taşma yok; console/page/hydration hata listesi boş.
+- Production'da Android, iOS ve desktop × doğrudan `/ogrenimo/download` + Türkçe ürün hero smart CTA = **6/6** gerçek tarayıcı akışı. Android/iOS mağaza navigasyon istekleri birebir yakalanıp doğrulandı; desktop her iki girişte de iki butonlu fallback'te kaldı. Mağazadan uygulama kurulumu denenmedi.
+- Production'da ürün ve download alanlarında üç EN/TR sayfa çifti iki yönde değiştirildi. Ana sayfada Games featured MIDCHAIN, Apps featured Wondermio ve `Available now` durumu kontrol edildi. Canlı mobil Öğrenimo ve masaüstü MIDCHAIN ekranları gözle incelendi.
+- Canlı adresler: [Ana sayfa](https://www.lumisoftstudios.com/), [MIDCHAIN](https://www.lumisoftstudios.com/midchain/), [MIDCHAIN TR](https://www.lumisoftstudios.com/tr/midchain/), [Öğrenimo](https://www.lumisoftstudios.com/tr/ogrenimo/), [Wondermio](https://www.lumisoftstudios.com/wandermio/), [Smart download](https://www.lumisoftstudios.com/ogrenimo/download/), [TR download](https://www.lumisoftstudios.com/tr/ogrenimo/download/).
+- [Öğrenimo Gizlilik](https://www.lumisoftstudios.com/tr/ogrenimo/gizlilik/), [Koşullar](https://www.lumisoftstudios.com/tr/ogrenimo/kullanim-kosullari/), [Destek](https://www.lumisoftstudios.com/tr/ogrenimo/destek/); [Wondermio Privacy](https://www.lumisoftstudios.com/wandermio/privacy/), [Terms](https://www.lumisoftstudios.com/wandermio/terms/), [Support](https://www.lumisoftstudios.com/wandermio/support/) HTTP 200 ve tarayıcıyla doğrulandı.
+
+Bu kayıt uygulama yayınının ardından ayrı bir dokümantasyon commit'iyle kaydedilir; uygulama dosyalarını değiştirmez. Kalan işlevsel hata saptanmadı. Video ve fiziksel cihaz sınırları yukarıda açıkça belirtilmiştir.
