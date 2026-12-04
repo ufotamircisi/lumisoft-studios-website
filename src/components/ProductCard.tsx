@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { productName, type Product } from "@/lib/products";
+import { MIDCHAIN_RELEASE_STATUS } from "@/lib/midchainRelease";
 
 interface ProductCardProps {
   product: Product;
@@ -14,7 +15,7 @@ const statusLabels = {
 };
 
 function StatusBadge({ product, lang }: { product: Product; lang: "en" | "tr" }) {
-  const label = statusLabels[product.status][lang];
+  const label = product.slug === "midchain" ? MIDCHAIN_RELEASE_STATUS[lang] : statusLabels[product.status][lang];
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide"

@@ -9,6 +9,19 @@
 .midchain-feature::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#061c30ee 0%,#082c40a3 40%,transparent 72%); z-index:-1; }
 .midchain-feature-copy { padding:56px; max-width:570px; }
 .midchain-feature h3 { font-size:clamp(42px,5.4vw,76px); font-weight:650; letter-spacing:-.055em; line-height:1; }
+.midchain-store-badges { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }
+.midchain-store-badges a { display:inline-flex; align-items:center; min-height:48px; border-radius:8px; }
+.midchain-store-badges a:focus-visible { outline:2px solid #7dd3e8; outline-offset:2px; }
+.midchain-store-badges img { width:auto; }
+.midchain-app-store-badge { height:44px; }
+.midchain-google-play-badge { height:66px; }
+.midchain-feature-copy>.midchain-store-badges,.ocean-hero-copy>.midchain-store-badges { margin-bottom:12px; }
+.midchain-download { display:grid; place-items:center; min-height:calc(100svh - 80px); padding:48px 20px; background:radial-gradient(ellipse at 50% 10%,#12465c,#101320 75%); }
+.midchain-download-card { width:100%; max-width:640px; text-align:center; }
+.midchain-download-card>img { margin:0 auto 24px; border-radius:24px; }
+.midchain-download-card h1 { font-size:clamp(36px,6vw,64px); line-height:1.1; letter-spacing:-.05em; margin:12px 0 20px; }
+.midchain-download-card>p:not(.studio-kicker) { color:#c2e5ef; }
+.midchain-download-card .midchain-store-badges { justify-content:center; margin:20px 0 12px; }
 .midchain-subtitle { font-size:15px; letter-spacing:.03em; margin-top:14px; color:#c2e5ef; }
 .midchain-feature-line { font-size:clamp(28px,3vw,43px); letter-spacing:-.035em; line-height:1.18; margin:44px 0 30px; }
 .apps-introduction { padding-top:80px; }

@@ -1,3 +1,4 @@
+import { MIDCHAIN_STORES } from "./midchainRelease";
 import { OGRENIMO_STORES } from "./ogrenimoDownload";
 
 export type ProductStatus = "live" | "in-development" | "coming-soon";
@@ -20,6 +21,7 @@ export interface Product {
 }
 
 export const STORE_URLS = {
+  midchain: MIDCHAIN_STORES,
   ogrenimo: OGRENIMO_STORES,
   lumibaby: {
     appStore:
@@ -47,7 +49,7 @@ export const STORE_URLS = {
 
 export const games: Product[] = [
   {
-    slug: "midchain", kind: "game", name: "MIDCHAIN", status: "in-development",
+    slug: "midchain", kind: "game", name: "MIDCHAIN", status: "live", stores: STORE_URLS.midchain,
     iconImage: "/media/midchain/icon.webp", accent: "#7dd3e8", accentSoft: "rgba(125,211,232,0.16)",
     href: { en: "/midchain", tr: "/tr/midchain" },
     tagline: { en: "An Ocean Survival Game", tr: "Okyanusta hayatta kalma oyunu" },

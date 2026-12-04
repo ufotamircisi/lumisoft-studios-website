@@ -17,7 +17,7 @@ const copy = {
       "We make Neon Siege, Jelly Chain Rush, Roto Blocks, and LumiBaby. An independent studio working on both sides of your home screen: games and everyday apps.",
     storyTitle: "The story",
     story:
-      "Our catalog began with LumiBaby, a sleep support app for parents and caregivers. Neon Siege, Jelly Chain Rush, and Roto Blocks joined it. All four are now available for iOS and Android. We are also developing MIDCHAIN, an ocean survival game, and Wondermio, a learning app for children.",
+      "Our catalog began with LumiBaby, a sleep support app for parents and caregivers. Neon Siege, Jelly Chain Rush, and Roto Blocks joined it. All four are now available for iOS and Android. MIDCHAIN, our ocean survival game, is also available on iOS and Android. We are also developing Wondermio, a learning app for children.",
     missionTitle: "The work",
     mission:
       "A brick breaker, a candy island, a rotating board, a bedtime routine. Each product starts with something you can do on your phone.",
@@ -56,7 +56,7 @@ const copy = {
       "Neon Siege, Jelly Chain Rush, Roto Blocks ve LumiBaby’yi biz geliştiriyoruz. Telefonunuzdaki oyunların da günlük uygulamaların da arkasında bağımsız bir stüdyo var.",
     storyTitle: "Hikaye",
     story:
-      "LumiBaby ile başladık: ebeveynler ve bakım verenler için bir uyku destek uygulaması. Ardından Neon Siege, Jelly Chain Rush ve Roto Blocks geldi. Bu dört ürün iOS ve Android’de yayında. Ayrıca okyanusta hayatta kalma oyunu MIDCHAIN ve çocuklar için öğrenme uygulaması Öğrenimo’yu geliştiriyoruz.",
+      "LumiBaby ile başladık: ebeveynler ve bakım verenler için bir uyku destek uygulaması. Ardından Neon Siege, Jelly Chain Rush ve Roto Blocks geldi. Bu dört ürün iOS ve Android’de yayında. Okyanusta hayatta kalma oyunumuz MIDCHAIN de iOS ve Android’de yayında. Ayrıca çocuklar için öğrenme uygulaması Öğrenimo’yu geliştiriyoruz.",
     missionTitle: "Ne yapıyoruz?",
     mission:
       "Blok kırmak, şeker adası kurmak, tahtayı döndürmek, uyku rutini oluşturmak. Her ürün telefonda yapabileceğiniz somut bir şeyle başlıyor.",

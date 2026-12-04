@@ -1,12 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
+import MidchainStoreBadges from "@/components/MidchainStoreBadges";
+import { MIDCHAIN_RELEASE_STATUS } from "@/lib/midchainRelease";
 import { newProductPath, type ProductLocale } from "@/lib/newProductMetadata";
 
 export function MidchainFeature({ lang }: { lang: ProductLocale }) {
   const tr = lang === "tr";
   return <article className="midchain-feature">
     <Image className="midchain-feature-image" src="/media/midchain/hero.webp" alt={tr ? "MIDCHAIN: büyük beyaz köpekbalığının altında levrek ve küçük balık sürüsü" : "MIDCHAIN: a sea bass between a great white shark and a school of smaller fish"} width={1920} height={1080} sizes="(max-width: 760px) 100vw, 90vw" />
-    <div className="midchain-feature-copy"><div className="new-product-identity"><Image src="/media/midchain/icon.webp" width={56} height={56} alt="" /><span>{tr ? "Geliştiriliyor" : "In development"}</span></div><h3>MIDCHAIN</h3><p className="midchain-subtitle">An Ocean Survival Game</p><p className="midchain-feature-line">{tr ? <>Aşağıda avlan.<br />Yukarıdan saklan.</> : <>Hunt below.<br />Hide from above.</>}</p><Link href={newProductPath("midchain",lang)} className="studio-button">{tr ? "Okyanusu keşfet" : "Explore the ocean"}<span aria-hidden="true">↗</span></Link></div>
+    <div className="midchain-feature-copy">
+      <div className="new-product-identity">
+        <Image src="/media/midchain/icon.webp" width={56} height={56} alt="" />
+        <span>{MIDCHAIN_RELEASE_STATUS[lang]}</span>
+      </div>
+      <h3>MIDCHAIN</h3>
+      <p className="midchain-subtitle">An Ocean Survival Game</p>
+      <p className="midchain-feature-line">{tr ? <>Aşağıda avlan.<br />Yukarıdan saklan.</> : <>Hunt below.<br />Hide from above.</>}</p>
+      <MidchainStoreBadges lang={lang} />
+      <Link href={newProductPath("midchain",lang)} className="studio-button">{tr ? "Okyanusu keşfet" : "Explore the ocean"}<span aria-hidden="true">↗</span></Link>
+    </div>
   </article>;
 }
 

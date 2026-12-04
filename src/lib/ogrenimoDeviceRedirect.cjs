@@ -1,14 +1,9 @@
 // Shared by the static landing page and its Node regression tests.
+const { getDevicePlatform } = require("./mobileStorePlatform.cjs");
+
 const APP_STORE_URL = "https://apps.apple.com/tr/app/id6828461134";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.lumisoft.ogrenimo&hl=tr&gl=TR";
 const REDIRECT_FLAG = "__ogrenimoStoreRedirect";
-
-function getDevicePlatform(userAgent, maxTouchPoints = 0) {
-  if (/Android/i.test(userAgent)) return "android";
-  if (/iPhone|iPad|iPod|CriOS|FxiOS|EdgiOS|OPiOS/i.test(userAgent) ||
-      (/Macintosh|Mac OS X/i.test(userAgent) && maxTouchPoints > 1)) return "ios";
-  return null;
-}
 
 function getStoreDestination(userAgent, maxTouchPoints = 0) {
   const platform = getDevicePlatform(userAgent, maxTouchPoints);
