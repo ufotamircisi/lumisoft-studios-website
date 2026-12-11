@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MidchainBrowserLink from "@/components/MidchainBrowserLink";
 import MidchainStoreBadges from "@/components/MidchainStoreBadges";
 import { MIDCHAIN_DOWNLOAD_PATH, MIDCHAIN_RELEASE_STATUS } from "@/lib/midchainRelease";
 import NewProductLinks from "@/components/NewProductLinks";
@@ -28,7 +29,10 @@ export default function MidchainPage({ lang = "en" }: { lang?: ProductLocale }) 
         <p className="midchain-subtitle">An Ocean Survival Game</p>
         <p className="ocean-brand-line">{tr ? <>Aşağıda avlan.<br />Yukarıdan saklan.</> : <>Hunt below.<br />Hide from above.</>}</p>
         <MidchainStoreBadges lang={lang} />
-        <a className="studio-button secondary" href="#food-chain">{tr ? "Derinlere in" : "Go deeper"}<span aria-hidden="true">↓</span></a>
+        <div className="midchain-actions">
+          <MidchainBrowserLink lang={lang} />
+          <a className="studio-button secondary" href="#food-chain">{tr ? "Derinlere in" : "Go deeper"}<span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
     <section id="food-chain" className="new-product-section studio-width ocean-intro"><h2>{tr ? <>Avcısın.<br />Ama aynı zamanda avsın.</> : <>You are a predator.<br />You are also prey.</>}</h2><div><p>{tr ? "Küçük balıkların peşine düş. Üzerinden geçen gölgeyi fark et. MIDCHAIN’de besin zincirinin ortasındasın. Büyüdükçe yeni yollar açılır, ama okyanusun en büyük avcısı asla sen olmazsın." : "Chase the smaller fish. Notice the shadow passing overhead. In MIDCHAIN, you live in the middle of the food chain. Growing opens new paths, but you never become the ocean’s apex predator."}</p><p>{tr ? "Bir sonraki öğün ile bir sonraki tehlike aynı suda." : "Your next meal and your next threat share the same water."}</p></div></section>

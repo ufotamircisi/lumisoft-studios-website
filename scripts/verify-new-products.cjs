@@ -5,12 +5,23 @@ const { getStoreDestination } = require('../src/lib/midchainDeviceRedirect.cjs')
 const base='https://www.lumisoftstudios.com';
 const appStore = 'https://apps.apple.com/tr/app/id6826889871';
 const googlePlay = 'https://play.google.com/store/apps/details?id=com.lumisoft.midchain';
+const crazyGames = 'https://www.crazygames.com/game/midchain-ocean-survival';
 const oldMidchainStatus = /in development|coming soon|closed[- ]test|public store (?:release|download) yet|geliştiriliyor|geliştirilmektedir|geliştirilmekte|kapalı test|yakında|henüz herkese açık/i;
 
 function assertMidchainStores(html, route) {
   for (const url of [appStore, googlePlay]) {
     assert(html.includes(`href="${url}"`), 'MIDCHAIN store link missing ' + route + ': ' + url);
   }
+}
+
+function assertMidchainBrowserLink(html, lang, route) {
+  const label = lang === 'tr' ? 'Tarayıcıda Oyna' : 'Play in Browser';
+  const stage = lang === 'tr' ? 'Temel Lansman' : 'Basic Launch';
+  const link = Array.from(html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g))
+    .find(([, attributes, content]) => attributes.includes(`href="${crazyGames}"`) && content.startsWith(label));
+  assert(link?.[1].includes('aria-describedby="midchain-browser-stage"'), 'MIDCHAIN browser button missing ' + route);
+  assert(html.includes(`<small id="midchain-browser-stage">CrazyGames · ${stage}</small>`), 'MIDCHAIN browser launch stage missing ' + route);
+  assert(!/full launch|tam lansman/i.test(html), 'Incorrect MIDCHAIN browser launch stage ' + route);
 }
 const configs=[['midchain','en','MIDCHAIN'],['tr/midchain','tr','MIDCHAIN'],['wondermio','en','Wondermio'],['tr/ogrenimo','tr','Öğrenimo']];
 let checked=0;
@@ -33,6 +44,7 @@ for(const [route,lang,name] of configs){
     assert(html.includes(lang === 'tr' ? '>Yayında<' : '>Available Now<'), 'MIDCHAIN release status missing ' + full);
     assert(html.includes('href="/midchain/download"'), 'MIDCHAIN smart link missing ' + full);
     assertMidchainStores(html, full);
+    assertMidchainBrowserLink(html, lang, full);
    }
    else {
     const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]||'';
@@ -51,6 +63,7 @@ for(const lang of ['en','tr']){
  const feature = html.match(/<article class="midchain-feature">([\s\S]*?)<\/article>/)?.[1];
  assert(feature?.includes(lang === 'tr' ? '>Yayında<' : '>Available Now<'), 'Homepage MIDCHAIN release status missing ' + lang);
  assertMidchainStores(feature, 'homepage ' + lang);
+ assertMidchainBrowserLink(feature, lang, 'homepage ' + lang);
  for(const name of ['MIDCHAIN',lang==='tr'?'Öğrenimo':'Wondermio','Neon Siege','Jelly Chain Rush','Roto Blocks','LumiBaby'])assert(html.includes(name),'Homepage product missing '+name);
 }
 console.log(`PASS: ${checked} new product/legal pages, canonical URLs, locale alternates, headings, assets, release status and both homepage catalogs.`);

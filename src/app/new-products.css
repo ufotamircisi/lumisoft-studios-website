@@ -16,6 +16,9 @@
 .midchain-app-store-badge { height:44px; }
 .midchain-google-play-badge { height:66px; }
 .midchain-feature-copy>.midchain-store-badges,.ocean-hero-copy>.midchain-store-badges { margin-bottom:12px; }
+.midchain-actions { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px; }
+.midchain-browser-link { display:grid; justify-items:start; gap:6px; }
+.midchain-browser-link small { color:#c2e5ef; font-size:12px; }
 .midchain-download { display:grid; place-items:center; min-height:calc(100svh - 80px); padding:48px 20px; background:radial-gradient(ellipse at 50% 10%,#12465c,#101320 75%); }
 .midchain-download-card { width:100%; max-width:640px; text-align:center; }
 .midchain-download-card>img { margin:0 auto 24px; border-radius:24px; }
@@ -139,7 +142,7 @@
  .product-index img { width:32px; height:32px; }
  .midchain-feature { min-height:0; padding-top:240px; }
  .midchain-feature-image { height:280px; object-position:right center; }
- .midchain-feature::after { background:linear-gradient(0deg,#092637 0%,#092637 47%,transparent 70%); }
+ .midchain-feature::after { background:linear-gradient(180deg,transparent 190px,#092637 280px); }
  .midchain-feature-copy { padding:20px 26px 36px; max-width:none; }
  .midchain-feature-line { margin:24px 0; }
  .midchain-feature h3 { font-size:46px; }
@@ -152,7 +155,7 @@
  .new-product-section { padding-block:60px; }
  .ocean-hero { min-height:0; padding-top:270px; }
  .ocean-hero-image { height:340px; object-position:right center; }
- .ocean-hero::after { background:linear-gradient(0deg,#101320 0%,#101320 50%,transparent 75%); }
+ .ocean-hero::after { background:linear-gradient(180deg,transparent 200px,#101320 340px); }
  .ocean-hero-copy { padding-block:0 46px; }
  .ocean-hero-copy>.studio-text-link { margin-bottom:20px; }
  .ocean-hero h1 { font-size:clamp(46px,12vw,78px); }

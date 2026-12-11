@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MidchainBrowserLink from "@/components/MidchainBrowserLink";
 import MidchainStoreBadges from "@/components/MidchainStoreBadges";
 import { MIDCHAIN_RELEASE_STATUS } from "@/lib/midchainRelease";
 import { newProductPath, type ProductLocale } from "@/lib/newProductMetadata";
@@ -17,7 +18,10 @@ export function MidchainFeature({ lang }: { lang: ProductLocale }) {
       <p className="midchain-subtitle">An Ocean Survival Game</p>
       <p className="midchain-feature-line">{tr ? <>Aşağıda avlan.<br />Yukarıdan saklan.</> : <>Hunt below.<br />Hide from above.</>}</p>
       <MidchainStoreBadges lang={lang} />
-      <Link href={newProductPath("midchain",lang)} className="studio-button">{tr ? "Okyanusu keşfet" : "Explore the ocean"}<span aria-hidden="true">↗</span></Link>
+      <div className="midchain-actions">
+        <Link href={newProductPath("midchain",lang)} className="studio-button">{tr ? "Okyanusu keşfet" : "Explore the ocean"}<span aria-hidden="true">↗</span></Link>
+        <MidchainBrowserLink lang={lang} />
+      </div>
     </div>
   </article>;
 }
